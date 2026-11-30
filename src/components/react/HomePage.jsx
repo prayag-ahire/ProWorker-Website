@@ -86,8 +86,8 @@ export default function HomePage() {
   return (
     <ViewModeContext.Provider value={viewMode}>
       <div className="App">
-        <Navbar viewMode={viewMode} onViewModeChange={setViewMode} />
-        <Hero />
+        <Navbar viewMode={viewMode} onViewModeChange={setViewMode} homePath="/in" />
+        <Hero homePath="/in" />
         <ServiceCategories />
         <StoreShowcase />
         <HowItWorks />
@@ -97,7 +97,7 @@ export default function HomePage() {
         <FAQ />
         <AboutUs />
         <CTA />
-        <Footer />
+        <Footer homePath="/in" />
       </div>
     </ViewModeContext.Provider>
   );

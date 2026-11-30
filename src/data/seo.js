@@ -1,9 +1,11 @@
-/** Shared SEO copy — India-focused workers platform */
+/** Shared SEO copy — global + India workers platform */
 
 export const SITE_NAME = 'ProWorker';
 export const SITE_URL = 'https://proworker.co';
 export const SITE_LOCALE = 'en_IN';
 export const SITE_LANG = 'en-IN';
+export const GLOBAL_LOCALE = 'en_US';
+export const GLOBAL_LANG = 'en';
 
 export const INDIA_CITIES = [
   'Mumbai',
@@ -58,6 +60,29 @@ export const homeSeo = {
   description:
     'ProWorker is a free workers platform built for India. Hire nearby skilled workers—plumbers, electricians, carpenters—or buy homemade food, clothes & crafts. Sell from home with 0% commission.',
   keywords: DEFAULT_KEYWORDS,
+};
+
+export const GLOBAL_KEYWORDS = [
+  'ProWorker',
+  'LinkedIn for workers',
+  'worker profile platform',
+  'skilled trades profile',
+  'worker-first marketplace',
+  'show your work portfolio',
+  'direct call professionals',
+  'handyman profile',
+  'home services platform',
+  'pro subscription',
+  'Thumbtack alternative',
+  'TaskRabbit alternative',
+  'Checkatrade alternative',
+].join(', ');
+
+export const globalSeo = {
+  title: 'ProWorker — LinkedIn for Workers | From $7/month',
+  description:
+    'ProWorker is the LinkedIn for workers. Post finished jobs with photos, video and your price. Clients see your work and rates, then call you directly. $7/month or $50/year.',
+  keywords: GLOBAL_KEYWORDS,
 };
 
 export const storeSeo = {

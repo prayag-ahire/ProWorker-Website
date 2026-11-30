@@ -8,7 +8,7 @@ function ServiceCategories() {
 
     const handleCategoryClick = (category) => {
         if (isWorker) {
-            window.location.assign('/#features');
+            window.location.assign('/in#features');
             return;
         }
         goToSearch(category.browseAll ? '' : category.name);

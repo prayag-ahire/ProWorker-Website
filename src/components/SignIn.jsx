@@ -11,7 +11,7 @@ function SignIn() {
   const [googleError, setGoogleError] = useState('');
 
   const goHome = () => {
-    window.location.assign('/');
+    window.location.assign('/in');
   };
 
   const handleGoogleSuccess = async (credentialResponse) => {

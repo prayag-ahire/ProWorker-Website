@@ -1,0 +1,65 @@
+---
+import { CLIENT_PLAY_STORE_URL, WORKER_PLAY_STORE_URL } from '../../data/appLinks.js';
+import { WHATSAPP_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../../data/contact.js';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="blog-footer">
+  <div class="container">
+    <div class="blog-footer-grid">
+      <div>
+        <div class="logo-text-inner">
+          <span class="logo-pro">Pro</span>
+          <span class="logo-worker-footer">Worker</span>
+        </div>
+        <p>
+          ProWorker connects households with nearby skilled workers and home-based creators across India—with direct contact and 0% commission.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore ProWorker</h4>
+        <ul>
+          <li><a href="/blog/">ProWorker Blog</a></li>
+          <li><a href="/search">Find Local Services</a></li>
+          <li><a href="/store">ProWorker Homemade Store</a></li>
+          <li><a href="/workers-in-india">Workers Platform in India</a></li>
+          <li><a href="/partner">Growth Partner Program</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Get the App & Support</h4>
+        <ul>
+          <li>
+            <a href={CLIENT_PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+              Download Customer App
+            </a>
+          </li>
+          <li>
+            <a href={WORKER_PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+              Download Worker & Seller App
+            </a>
+          </li>
+          <li>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              Instagram ({INSTAGRAM_HANDLE})
+            </a>
+          </li>
+          <li>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              WhatsApp Support
+            </a>
+          </li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blog-footer-bottom">
+      <span>&copy; {year} ProWorker. All rights reserved.</span>
+      <span>Built for skilled workers, home creators, and local communities in India.</span>
+    </div>
+  </div>
+</footer>

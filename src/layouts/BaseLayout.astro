@@ -2,16 +2,36 @@
 import '../styles/global.css';
 import '../styles/app.css';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
-import { SITE_LOCALE, SITE_LANG, DEFAULT_KEYWORDS } from '../data/seo.js';
+import {
+  SITE_LOCALE,
+  SITE_LANG,
+  SITE_URL,
+  DEFAULT_KEYWORDS,
+} from '../data/seo.js';
+
+interface HreflangLink {
+  lang: string;
+  href: string;
+}
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
   ogType?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
   keywords?: string;
+  locale?: string;
+  lang?: string;
+  geoRegion?: string | null;
+  geoPlacename?: string | null;
+  ogLocale?: string;
+  ogCountryName?: string | null;
+  hreflang?: HreflangLink[];
+  showWhatsApp?: boolean;
 }
 
 const {
@@ -19,26 +39,46 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
+  ogImage: customOgImage,
+  ogImageAlt = 'ProWorker — Hire skilled professionals',
   jsonLd,
   noindex = false,
   keywords = DEFAULT_KEYWORDS,
+  locale = SITE_LOCALE,
+  lang = SITE_LANG,
+  geoRegion = 'IN',
+  geoPlacename = 'India',
+  ogLocale,
+  ogCountryName = 'India',
+  hreflang,
+  showWhatsApp = true,
 } = Astro.props;
 
-const siteUrl = Astro.site?.href.replace(/\/$/, '') || 'https://proworker.co';
+const siteUrl = Astro.site?.href.replace(/\/$/, '') || SITE_URL;
 const canonical = new URL(canonicalPath, siteUrl).href;
-const ogImage = new URL('/og-image.jpg', siteUrl).href;
+const ogImage = customOgImage
+  ? new URL(customOgImage, siteUrl).href
+  : new URL('/og-image.jpg', siteUrl).href;
+const resolvedOgLocale = ogLocale || locale;
+const resolvedHreflang: HreflangLink[] = hreflang?.length
+  ? hreflang
+  : [
+      { lang: 'en-IN', href: canonical },
+      { lang: 'x-default', href: canonical },
+    ];
 ---
 
 <!doctype html>
-<html lang={SITE_LANG}>
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en-IN" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
+    {resolvedHreflang.map((item) => (
+      <link rel="alternate" hreflang={item.lang} href={item.href} />
+    ))}
     <link rel="dns-prefetch" href="https://play.google.com" />
     <link rel="preconnect" href="https://play.google.com" crossorigin />
     {noindex ? (
@@ -53,11 +93,11 @@ const ogImage = new URL('/og-image.jpg', siteUrl).href;
     <meta name="author" content="ProWorker" />
     <meta name="application-name" content="ProWorker" />
     <meta name="apple-mobile-web-app-title" content="ProWorker" />
-    <meta name="geo.region" content="IN" />
-    <meta name="geo.placename" content="India" />
+    {geoRegion && <meta name="geo.region" content={geoRegion} />}
+    {geoPlacename && <meta name="geo.placename" content={geoPlacename} />}
     <meta name="language" content="English" />
-    <meta name="coverage" content="India" />
-    <meta name="target" content="India" />
+    {geoPlacename && <meta name="coverage" content={geoPlacename} />}
+    {geoPlacename && <meta name="target" content={geoPlacename} />}
     <meta name="rating" content="general" />
     <meta name="theme-color" content="#2563EB" />
     <meta name="format-detection" content="telephone=no" />
@@ -70,9 +110,9 @@ const ogImage = new URL('/og-image.jpg', siteUrl).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ProWorker — Workers platform in India" />
-    <meta property="og:locale" content={SITE_LOCALE} />
-    <meta property="og:country-name" content="India" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content={resolvedOgLocale} />
+    {ogCountryName && <meta property="og:country-name" content={ogCountryName} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -85,7 +125,7 @@ const ogImage = new URL('/og-image.jpg', siteUrl).href;
   </head>
   <body>
     <slot />
-    <WhatsAppFloat />
+    {showWhatsApp && <WhatsAppFloat />}
     <script is:inline>
       (function () {
         var hash = window.location.hash || '';

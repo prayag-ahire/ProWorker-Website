@@ -8,7 +8,7 @@ import { CLIENT_PLAY_STORE_URL, WORKER_PLAY_STORE_URL } from '../data/appLinks';
 import heroCustomer from '../assets/marketplace/hero-customer.jpg?url';
 import heroWorker from '../assets/marketplace/hero-worker.jpg?url';
 
-function Hero() {
+function Hero({ homePath = '/in' }) {
     const isWorker = useViewMode() === 'worker';
     const [profession, setProfession] = useState('');
 
@@ -49,7 +49,7 @@ function Hero() {
                                 type="button"
                                 className="btn btn-secondary"
                                 onClick={() => {
-                                    window.location.assign(isWorker ? '/#how-it-works' : '/search');
+                                    window.location.assign(isWorker ? `${homePath}#how-it-works` : '/search');
                                 }}
                             >
                                 {isWorker ? 'How it works' : 'Browse services'}

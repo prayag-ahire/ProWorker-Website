@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHeader from '../../components/blog/BlogHeader.astro';
+import BlogFooter from '../../components/blog/BlogFooter.astro';
+import BlogArticleLayout from '../../components/blog/BlogArticleLayout.astro';
+import '../../components/blog/blog.css';
+import { getAllPosts, getRelatedPosts } from '../../data/blog/loadPosts.js';
+import { SITE_URL } from '../../data/seo.js';
+
+export function getStaticPaths() {
+  const allPosts = getAllPosts();
+  return allPosts.map((article) => ({
+    params: { id: String(article.id) },
+    props: { article, allPosts },
+  }));
+}
+
+const { article, allPosts } = Astro.props;
+const relatedArticles = getRelatedPosts(article, allPosts, 3);
+
+const canonicalPath = `/blog/${article.id}/`;
+const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+
+const featuredImageSrc =
+  typeof article.featuredImage === 'string'
+    ? article.featuredImage
+    : article.featuredImage?.src;
+
+const absoluteOgImage = featuredImageSrc
+  ? new URL(featuredImageSrc, SITE_URL).href
+  : `${SITE_URL}/og-image.jpg`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    headline: article.title,
+    description: article.metaDescription,
+    image: [absoluteOgImage],
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt || article.publishedAt,
+    articleSection: article.categoryName,
+    keywords: article.keywords,
+    inLanguage:
+      article.lang === 'hi'
+        ? 'hi-IN'
+        : article.lang === 'gu'
+          ? 'gu-IN'
+          : article.lang === 'mr'
+            ? 'mr-IN'
+            : 'en-IN',
+    author: {
+      '@type': 'Organization',
+      name: article.author,
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'ProWorker',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/proworker_logo.jpeg`,
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: SITE_URL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog',
+        item: `${SITE_URL}/blog/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.categoryName,
+        item: `${SITE_URL}/blog/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        name: article.title,
+        item: canonicalUrl,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={article.metaTitle}
+  description={article.metaDescription}
+  keywords={article.keywords}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={featuredImageSrc}
+  jsonLd={jsonLd}
+>
+  <div class="blog-shell">
+    <BlogHeader activePath={canonicalPath} />
+    <main class="blog-main">
+      <BlogArticleLayout article={article} relatedArticles={relatedArticles} />
+    </main>
+    <BlogFooter />
+  </div>
+</BaseLayout>

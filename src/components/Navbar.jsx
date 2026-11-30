@@ -15,7 +15,7 @@ const InstagramIcon = () => (
     </svg>
 );
 
-function Navbar({ viewMode, onViewModeChange }) {
+function Navbar({ viewMode, onViewModeChange, homePath = '/in' }) {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isSearchPage, setIsSearchPage] = useState(false);
@@ -46,7 +46,7 @@ function Navbar({ viewMode, onViewModeChange }) {
         : { href: CLIENT_PLAY_STORE_URL, label: 'Get the app' };
 
     const primaryCta = isSearchPage
-        ? { href: '/', label: 'Back to home', external: false, secondary: true }
+        ? { href: homePath, label: 'Back to home', external: false, secondary: true }
         : isStorePage
             ? { href: viewMode === 'worker' ? WORKER_PLAY_STORE_URL : CLIENT_PLAY_STORE_URL, label: viewMode === 'worker' ? 'Start selling' : 'Shop in app', external: true, secondary: false }
             : { ...appCta, external: true, secondary: false };
@@ -72,7 +72,7 @@ function Navbar({ viewMode, onViewModeChange }) {
                 <div className="navbar-content">
                     <div className="navbar-brand">
                         <a
-                            href="/"
+                            href={homePath}
                             className="navbar-logo"
                             onClick={closeMenu}
                             style={{ background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'none' }}
@@ -108,9 +108,9 @@ function Navbar({ viewMode, onViewModeChange }) {
                                 Store <span className="nav-store-badge">Homemade</span>
                             </a>
                         </li>
-                        <li><a href="/#how-it-works" onClick={closeMenu}>How it works</a></li>
-                        <li className="nav-optional"><a href="/#testimonials" onClick={closeMenu}>Reviews</a></li>
-                        <li className="nav-optional"><a href="/#about" onClick={closeMenu}>About</a></li>
+                        <li><a href={`${homePath}#how-it-works`} onClick={closeMenu}>How it works</a></li>
+                        <li className="nav-optional"><a href={`${homePath}#testimonials`} onClick={closeMenu}>Reviews</a></li>
+                        <li className="nav-optional"><a href={`${homePath}#about`} onClick={closeMenu}>About</a></li>
                         <li>
                             <a
                                 href="/partner"

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHeader from '../../components/blog/BlogHeader.astro';
+import BlogFooter from '../../components/blog/BlogFooter.astro';
+import BlogHomeInteractive from '../../components/blog/BlogHomeInteractive.jsx';
+import '../../components/blog/blog.css';
+import { getAllPosts } from '../../data/blog/loadPosts.js';
+import { BLOG_CATEGORIES } from '../../data/blog/categories.js';
+import { SITE_URL } from '../../data/seo.js';
+
+const allPosts = getAllPosts().map(({ markdownContent, ...serializable }) => serializable);
+
+const title = 'ProWorker Blog — Discover Local Services, Technicians & Stories';
+const description =
+  'Practical guides on hiring trusted local service professionals—plumbers, electricians, carpenters, beauty parlours, and home service experts across India.';
+const keywords =
+  'ProWorker blog, plumber near me, electrician hiring guide, carpenters in Ahmedabad, beauty parlour Ahmedabad, tailors in Ahmedabad, local services India';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'ProWorker Blog',
+    description,
+    url: `${SITE_URL}/blog/`,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@type': 'Organization',
+      name: 'ProWorker',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/proworker_logo.jpeg`,
+      },
+    },
+    blogPost: allPosts.map((article) => ({
+      '@type': 'BlogPosting',
+      headline: article.title,
+      description: article.metaDescription,
+      datePublished: article.publishedAt,
+      url: `${SITE_URL}/blog/${article.id}/`,
+      author: {
+        '@type': 'Organization',
+        name: article.author,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: SITE_URL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog',
+        item: `${SITE_URL}/blog/`,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonicalPath="/blog/"
+  jsonLd={jsonLd}
+>
+  <div class="blog-shell">
+    <BlogHeader activePath="/blog/" />
+    <main class="blog-main">
+      <BlogHomeInteractive
+        client:load
+        articles={allPosts}
+        categories={BLOG_CATEGORIES}
+      />
+    </main>
+    <BlogFooter />
+  </div>
+</BaseLayout>

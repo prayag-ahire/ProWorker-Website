@@ -2,7 +2,7 @@ import './Footer.css';
 import { CLIENT_PLAY_STORE_URL, WORKER_PLAY_STORE_URL } from '../data/appLinks';
 import { WHATSAPP_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../data/contact';
 
-function Footer() {
+function Footer({ homePath = '/in' }) {
     const currentYear = new Date().getFullYear();
 
     return (
@@ -27,8 +27,8 @@ function Footer() {
                             <ul>
                                 <li><a href="/search">Hire Services</a></li>
                                 <li><a href="/store">ProWorker Store (Shop nearby)</a></li>
-                                <li><a href="/#how-it-works">How it works</a></li>
-                                <li><a href="/#testimonials">Reviews</a></li>
+                                <li><a href={`${homePath}#how-it-works`}>How it works</a></li>
+                                <li><a href={`${homePath}#testimonials`}>Reviews</a></li>
                                 <li>
                                     <a
                                         href={CLIENT_PLAY_STORE_URL}
@@ -45,9 +45,9 @@ function Footer() {
                             <h4>For workers & sellers</h4>
                             <ul>
                                 <li><a href="/store">Sell from home (Store)</a></li>
-                                <li><a href="/#how-it-works">How it works</a></li>
-                                <li><a href="/#features">Worker profile</a></li>
-                                <li><a href="/#pricing">Free to join</a></li>
+                                <li><a href={`${homePath}#how-it-works`}>How it works</a></li>
+                                <li><a href={`${homePath}#features`}>Worker profile</a></li>
+                                <li><a href={`${homePath}#pricing`}>Free to join</a></li>
                                 <li>
                                     <a
                                         href={WORKER_PLAY_STORE_URL}
@@ -64,9 +64,10 @@ function Footer() {
                         <div className="link-group">
                             <h4>Company</h4>
                             <ul>
-                                <li><a href="/#about">About us</a></li>
+                                <li><a href={`${homePath}#about`}>About us</a></li>
                                 <li><a href="/workers-in-india">Workers platform in India</a></li>
-                                <li><a href="/#faq">FAQ</a></li>
+                                <li><a href={`${homePath}#faq`}>FAQ</a></li>
+                                <li><a href="/">ProWorker Global</a></li>
                                 <li><a href="/partner">Sales Partner Program</a></li>
                                 <li>
                                     <a

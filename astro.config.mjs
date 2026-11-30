@@ -22,6 +22,7 @@ export default defineConfig({
         const path = new URL(item.url).pathname;
         const priorityByPath = {
           '/': 1.0,
+          '/in/': 0.98,
           '/workers-in-india/': 0.95,
           '/store/': 0.9,
           '/search/': 0.9,
