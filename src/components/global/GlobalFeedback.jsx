@@ -47,7 +47,7 @@ export default function GlobalFeedback() {
         <div className="global-feedback-copy">
           <p className="global-eyebrow">Feedback</p>
           <h2>Tell us what you think.</h2>
-          <p className="global-section-lead">
+          <p className="global-section-lead global-hide-mobile">
             Missing something? Have an idea? Send us a note and we will read it.
           </p>
         </div>

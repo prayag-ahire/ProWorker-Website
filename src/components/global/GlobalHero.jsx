@@ -13,8 +13,14 @@ export default function GlobalHero() {
             for <span className="global-hero-accent">workers.</span>
           </h1>
           <p className="global-hero-sub">
-            Finish a job, post it with photos or video and your price. Clients see the work and the
-            price, then call you or browse more of your work. From $7/month.
+            <span className="global-hero-sub-short">
+              Post finished jobs with photos, video and your price. Get called directly. From
+              $7/month.
+            </span>
+            <span className="global-hero-sub-long">
+              Finish a job, post it with photos or video and your price. Clients see the work and
+              the price, then call you or browse more of your work. From $7/month.
+            </span>
           </p>
 
           <GlobalWaitlistForm id="waitlist-email" source="global_hero" />
@@ -25,7 +31,7 @@ export default function GlobalHero() {
             <li>Cancel anytime</li>
           </ul>
 
-          <div className="global-trades" aria-label="Trades on ProWorker">
+          <div className="global-trades global-hide-mobile" aria-label="Trades on ProWorker">
             {GLOBAL_TRADES.map((trade) => (
               <span key={trade} className="global-trade-chip">
                 {trade}
@@ -34,7 +40,9 @@ export default function GlobalHero() {
           </div>
         </div>
 
-        <GlobalProfileMock />
+        <div className="global-hide-mobile">
+          <GlobalProfileMock />
+        </div>
       </div>
     </section>
   );

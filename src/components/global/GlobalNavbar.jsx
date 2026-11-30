@@ -20,7 +20,9 @@ export default function GlobalNavbar() {
         <nav className="global-nav-links" aria-label="Primary">
           <a href="#pricing">Pricing</a>
           <a href="#feedback">Feedback</a>
-          <a href="/in">India</a>
+          <a href="/in" className="global-nav-india">
+            India
+          </a>
         </nav>
       </div>
     </header>

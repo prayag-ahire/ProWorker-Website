@@ -30,7 +30,7 @@ export default function GlobalPricing() {
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
-              <a className="global-plan-cta" href="#join">
+              <a className="global-plan-cta" href="#waitlist">
                 Join the waitlist
               </a>
             </article>

@@ -15,15 +15,19 @@
   --g-blue-deep: #1d4ed8;
   --g-blue-soft: #eaf1ff;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #fff;
   color: var(--g-ink);
+  overflow-x: clip;
 }
 
 .global-page .container {
   width: min(1120px, calc(100% - 48px));
   margin-inline: auto;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 .visually-hidden {
@@ -44,10 +48,11 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.25s ease;
+  padding-top: env(safe-area-inset-top);
 }
 
 .global-nav.is-scrolled {
@@ -58,6 +63,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   min-height: 72px;
 }
 
@@ -97,7 +103,9 @@
 .global-nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
 }
 
 .global-nav-links a {
@@ -107,12 +115,18 @@
   font-weight: 600;
   padding: 9px 14px;
   border-radius: 999px;
+  white-space: nowrap;
   transition: color 0.2s ease, background 0.2s ease;
 }
 
 .global-nav-links a:hover {
   color: var(--g-ink);
   background: var(--g-soft);
+}
+
+.global-nav-india {
+  background: var(--g-blue-soft);
+  color: var(--g-blue-deep) !important;
 }
 
 /* ---------- Hero ---------- */
@@ -155,6 +169,18 @@
   margin-bottom: 30px;
 }
 
+.global-hero-sub-short {
+  display: none;
+}
+
+.global-hero-sub-long {
+  display: inline;
+}
+
+.global-show-mobile {
+  display: none;
+}
+
 /* ---------- Email field (pill) ---------- */
 
 .global-email-form {
@@ -186,7 +212,7 @@
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: 1rem;
+  font-size: 16px; /* avoid iOS zoom on focus */
   color: var(--g-ink);
 }
 
@@ -811,12 +837,14 @@
 .global-field input,
 .global-field textarea {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 14px 16px;
   border-radius: 14px;
   border: 1px solid #d3d9e3;
   background: #fff;
   font: inherit;
-  font-size: 1rem;
+  font-size: 16px; /* avoid iOS zoom on focus */
   color: var(--g-ink);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -900,70 +928,238 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
+  .global-hide-mobile {
+    display: none !important;
+  }
+
+  .global-show-mobile {
+    display: inline-block;
+  }
+
+  .global-hero-sub-short {
+    display: inline;
+  }
+
+  .global-hero-sub-long {
+    display: none;
+  }
+
   .global-hero {
-    padding: 36px 0 56px;
+    padding: 24px 0 28px;
   }
 
   .global-hero-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 0;
   }
 
-  .global-mock {
-    max-width: 460px;
-    margin-inline: auto;
-    width: 100%;
+  .global-email-form,
+  .global-hero-sub {
+    max-width: none;
+  }
+
+  .global-perks {
+    padding: 28px 0;
   }
 
   .global-perks-grid {
+    display: grid;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 0;
+    border: 1px solid var(--g-line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .global-perk {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    align-items: baseline;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--g-line);
+  }
+
+  .global-perk:last-child {
+    border-bottom: 0;
+  }
+
+  .global-perk-num {
+    margin-bottom: 0;
+    font-size: 0.78rem;
+  }
+
+  .global-perk h3 {
+    font-size: 0.98rem;
+    margin-bottom: 0;
+  }
+
+  .global-perk p {
+    display: none;
   }
 
   .global-section {
-    padding: 64px 0;
+    padding: 32px 0;
+  }
+
+  .global-section-header {
+    margin-bottom: 16px;
+  }
+
+  .global-section-header .global-section-lead {
+    display: none;
+  }
+
+  .global-pricing-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: none;
+  }
+
+  .global-plan {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .global-plan-features,
+  .global-plan-cta {
+    display: none;
+  }
+
+  .global-plan-blurb {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+
+  .global-plan-price strong {
+    font-size: 2rem;
+  }
+
+  .global-plan-badge {
+    top: 10px;
+    right: 10px;
+    padding: 3px 8px;
+    font-size: 0.62rem;
   }
 
   .global-feedback {
-    padding: 64px 0;
+    padding: 32px 0;
   }
 
   .global-feedback-inner {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 14px;
+  }
+
+  .global-feedback h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0;
+  }
+
+  .global-feedback-form {
+    padding: 16px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+
+  .global-field textarea {
+    min-height: 96px;
   }
 }
 
 @media (max-width: 640px) {
   .global-page .container {
-    width: calc(100% - 32px);
+    width: calc(100% - 28px);
   }
 
   .global-nav-inner {
-    min-height: 64px;
+    min-height: 56px;
+  }
+
+  .global-logo .logo-pro,
+  .global-logo .logo-worker {
+    font-size: 1.45rem;
+  }
+
+  .global-nav-links a {
+    font-size: 0.8rem;
+    padding: 7px 9px;
+  }
+
+  .global-hero h1 {
+    font-size: clamp(2rem, 10vw, 2.6rem);
+    margin-bottom: 12px;
+  }
+
+  .global-hero-sub {
+    font-size: 0.95rem;
+    margin-bottom: 16px;
   }
 
   .global-email-field {
     flex-direction: column;
     align-items: stretch;
     padding: 8px;
-    border-radius: 24px;
-  }
-
-  .global-email-field input {
-    text-align: center;
+    border-radius: 18px;
   }
 
   .global-email-submit {
     width: 100%;
+    min-height: 46px;
+  }
+
+  .global-trust {
+    gap: 8px 14px;
+    margin: 12px 0 0;
+    font-size: 0.82rem;
+  }
+
+  .global-show-mobile {
+    margin-bottom: 10px;
+  }
+
+  .global-plan h3 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  .global-footer {
+    padding: 20px 0 calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .global-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .global-footer .logo-pro,
+  .global-footer .logo-worker {
+    font-size: 1.25rem;
+  }
+
+  .global-footer-brand p {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .global-page .container {
+    width: calc(100% - 20px);
   }
 
   .global-pricing-grid {
     grid-template-columns: 1fr;
   }
 
-  .global-footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
+  .global-nav-links a {
+    font-size: 0.74rem;
+    padding: 6px 7px;
+  }
+
+  .global-logo .logo-pro,
+  .global-logo .logo-worker {
+    font-size: 1.3rem;
   }
 }
